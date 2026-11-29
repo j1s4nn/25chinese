@@ -2,24 +2,19 @@
 
 Windows desktop app for HSK study.
 
-## Latest release — 4.3.8
+## Latest release — 4.3.9
 
-Download: https://github.com/j1s4nn/25chinese/releases/latest/download/25Chinese-Setup-4.3.8.exe
+Download: https://github.com/j1s4nn/25chinese/releases/latest/download/25Chinese-Setup-4.3.9.exe
 
-SHA-256: `9c3d5819a8ad250179af29c03d190c7129605ae8c517b0567e6b57e738021a28`
-Size: 98,494,829 bytes (93.93 MB)
+SHA-256: `edb4bb0a05e6019b8ac31cb8712dfb3beeb956e9364b7655cc727b6015b3b42d`
+Size: 98,495,216 bytes (93.93 MB)
 
-### What changed in 4.3.8
+### What changed in 4.3.9
 
-- Transcripts now open. The PDF store and the voice-take store shared one IndexedDB database at different versions, so stored transcripts could not be read. Both now open version 2.
-- Attached media plays with sound. A saved video plus its separate audio file is merged into one MP4 before playback, or played with a synced audio track when ffmpeg is unavailable. Older media rows whose file was renamed are re-linked to the audio already on disk.
-- Previous downloads are repaired on open. A video-only copy is checked for audio; only the missing audio is fetched, or a matching audio file on disk is reused, then both are muxed.
-- The player reloads after repair, has native play, seek, volume and fullscreen controls, and keeps split audio in sync.
-- Full video downloads are manual only. When embedding is disabled the app offers **Download for offline playback** but never starts it automatically. Transcripts still attach automatically.
-- Every saved lesson, including previous downloads, is listed under **Downloads** with **Play** and **Script**. The extra floating Note button below Recommended was removed.
+- The Legion **Meaning table** no longer shows only the header. Word rows are normalized when the AI returns `word` / `pinyin` / `meaning` instead of `w` / `p` / `en`, and an empty detail section falls back to the rows from the sentence explanation. If both are empty, a clear empty-state row is shown.
+- Verified in the Buying clothes scenario: 17 body rows with character, pinyin, English meaning and Note.
 - No server logic changed. Production remains on 4.3.7 and supports this client.
-
-Verification: clean 4.3.8 install over 4.3.7 with user data preserved; a transcript PDF opened and the editor loaded; the main player decoded audio; an attached video with a separate audio file was merged to one H.264/AAC MP4 and played with audio.
+- No other page or assistant changed.
 
 The installer is not code-signed yet, so Windows may show an "Unknown publisher" SmartScreen prompt once. The app updates itself from the signed update feed.
 
