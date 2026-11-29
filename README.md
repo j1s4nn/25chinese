@@ -2,22 +2,24 @@
 
 Windows desktop app for HSK study.
 
-## Latest release — 4.3.7
+## Latest release — 4.3.8
 
-Download: https://github.com/j1s4nn/25chinese/releases/latest/download/25Chinese-Setup-4.3.7.exe
+Download: https://github.com/j1s4nn/25chinese/releases/latest/download/25Chinese-Setup-4.3.8.exe
 
-SHA-256: `054aa7191536a056d35aeb1f7485fde5f05ea8a9422739211e8b9c9b9e63c6ee`
-Size: 98,494,419 bytes (93.93 MB)
+SHA-256: `9c3d5819a8ad250179af29c03d190c7129605ae8c517b0567e6b57e738021a28`
+Size: 98,494,829 bytes (93.93 MB)
 
-### What changed in 4.3.7
+### What changed in 4.3.8
 
-- Smart Video downloads are now manual only. If YouTube embedding is disabled, the app offers **Download for offline playback** but never starts a full video download by itself. Transcripts still attach automatically in the background.
-- Previous split downloads (one video file plus one audio file) are repaired automatically. Audio already on disk is re-linked, or only the missing audio track is fetched, then both are muxed into one MP4 when ffmpeg is available.
-- Split playback retries the audio track and keeps it in sync, so a video never stays silent. The player reloads after a repair and exposes native play, seek, volume and fullscreen controls.
+- Transcripts now open. The PDF store and the voice-take store shared one IndexedDB database at different versions, so stored transcripts could not be read. Both now open version 2.
+- Attached media plays with sound. A saved video plus its separate audio file is merged into one MP4 before playback, or played with a synced audio track when ffmpeg is unavailable. Older media rows whose file was renamed are re-linked to the audio already on disk.
+- Previous downloads are repaired on open. A video-only copy is checked for audio; only the missing audio is fetched, or a matching audio file on disk is reused, then both are muxed.
+- The player reloads after repair, has native play, seek, volume and fullscreen controls, and keeps split audio in sync.
+- Full video downloads are manual only. When embedding is disabled the app offers **Download for offline playback** but never starts it automatically. Transcripts still attach automatically.
 - Every saved lesson, including previous downloads, is listed under **Downloads** with **Play** and **Script**. The extra floating Note button below Recommended was removed.
-- No server logic changed. Production remains on 4.3.6 and supports this client.
+- No server logic changed. Production remains on 4.3.7 and supports this client.
 
-Verification: clean 4.3.7 install over 4.3.6 with user data preserved; an existing split download was repaired to one H.264/AAC MP4 and the app decoded its audio.
+Verification: clean 4.3.8 install over 4.3.7 with user data preserved; a transcript PDF opened and the editor loaded; the main player decoded audio; an attached video with a separate audio file was merged to one H.264/AAC MP4 and played with audio.
 
 The installer is not code-signed yet, so Windows may show an "Unknown publisher" SmartScreen prompt once. The app updates itself from the signed update feed.
 
